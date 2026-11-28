@@ -1,0 +1,43 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build single-file EXE
+        shell: pwsh
+        run: |
+          dotnet publish CC2Control.csproj -c Release -p:Version=1.0.${{ github.run_number }} -o publish
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item publish/CC2Control.exe out/CC2-Control.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CC2-Control-Windows-1.0.${{ github.run_number }}
+          path: out/CC2-Control.exe
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: CC2 Control for Windows 1.0.${{ github.run_number }}
+          files: out/CC2-Control.exe
+          make_latest: true
+          body: |
+            Download CC2-Control.exe and run it. To update, replace the old .exe with this one
+            (same name, so Start/taskbar pins keep working). Settings and the LAN code carry over.
+            Built from ${{ github.sha }}.
