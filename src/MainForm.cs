@@ -26,7 +26,7 @@ public sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "CC2 Control";
+        Text = Theme.AppTitle;
         BackColor = Theme.Bg;
         ForeColor = Theme.Text;
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -176,7 +176,7 @@ public sealed class MainForm : Form
         core.DocumentTitleChanged += (_, _) =>
         {
             var t = core.DocumentTitle;
-            Text = string.IsNullOrWhiteSpace(t) || t.StartsWith("http") ? "CC2 Control" : $"{t} — CC2 Control";
+            Text = string.IsNullOrWhiteSpace(t) || t.StartsWith("http") ? Theme.AppTitle : $"{Theme.AppTitle} — {t}";
         };
         core.ContainsFullScreenElementChanged += (_, _) => UpdateFullScreen();
         core.ProcessFailed += (_, e) =>

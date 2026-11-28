@@ -75,6 +75,9 @@ internal static class Theme
         }
     }
 
+    /// <summary>"CC2 Control 1.0.N" — shown in every window title.</summary>
+    public static string AppTitle => $"CC2 Control {AppVersion}";
+
     public static string AppVersion
     {
         get

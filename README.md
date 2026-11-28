@@ -31,7 +31,8 @@ code live in `%LOCALAPPDATA%\CC2Control`, so they carry over.
 
 ## Features
 
-- Loads the printer's control page in its own window. The LAN code is remembered once you
+- Loads the printer's control page in its own window.
+- Version number shown in the title bar (and in settings) The LAN code is remembered once you
   verify it, the same as in a browser.
 - Printer address setting (IP or IP:port; port defaults to 8081)
 - Keep screen awake, full screen (**F11**), always-on-top, and a settings button that can be

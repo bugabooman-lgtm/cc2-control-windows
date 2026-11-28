@@ -12,7 +12,7 @@ public sealed class PopupForm : Form
 
     public PopupForm(Form owner)
     {
-        Text = "CC2 Control";
+        Text = Theme.AppTitle;
         BackColor = Color.Black;
         AutoScaleMode = AutoScaleMode.Dpi;
         Icon = owner.Icon;
@@ -36,7 +36,7 @@ public sealed class PopupForm : Form
         core.DocumentTitleChanged += (_, _) =>
         {
             var t = core.DocumentTitle;
-            Text = string.IsNullOrWhiteSpace(t) || t.StartsWith("about:") ? "CC2 Control" : $"{t} — CC2 Control";
+            Text = string.IsNullOrWhiteSpace(t) || t.StartsWith("about:") ? Theme.AppTitle : $"{Theme.AppTitle} — {t}";
         };
         core.ContainsFullScreenElementChanged += (_, _) => UpdateFullScreen();
     }
